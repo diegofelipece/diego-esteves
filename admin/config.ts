@@ -30,10 +30,14 @@ const blockField = {
   ],
 };
 
-export function cmsConfig({ basePath = '' } = {}) {
+export function cmsConfig({ basePath = '', remote = false, bridgeUrl = 'https://sso.diegoesteves.ink' } = {}) {
   return {
     backend: {
       name: 'github', repo: 'diegofelipece/diego-esteves', branch: 'master',
+      ...(remote ? {
+        base_url: bridgeUrl,
+        auth_endpoint: 'api/decap/auth',
+      } : {}),
       commit_messages: {
         create: 'feat(content): add {{collection}} {{slug}}',
         update: 'content: update {{collection}} {{slug}}',
@@ -42,7 +46,7 @@ export function cmsConfig({ basePath = '' } = {}) {
         deleteMedia: 'content: remove {{path}}',
       },
     },
-    local_backend: { url: 'http://localhost:8081/api/v1' },
+    ...(remote ? {} : { local_backend: { url: 'http://localhost:8081/api/v1' } }),
     load_config_file: false,
     publish_mode: 'editorial_workflow',
     media_folder: 'public/images/uploads',

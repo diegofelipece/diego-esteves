@@ -91,8 +91,15 @@ test('invalid export prefixes are rejected before existing output is changed', a
   assert.equal(await readFile(new URL('index.html', output), 'utf8'), before);
 });
 
-test('local CMS files are absent from the production artifact', async () => {
-  await assert.rejects(access(new URL('admin/', output)), { code: 'ENOENT' });
+test('the production artifact contains only the online CMS', async () => {
+  await access(new URL('admin/index.html', output));
+  await access(new URL('admin/config.yml', output));
+  const config = await readFile(new URL('admin/config.yml', output), 'utf8');
+  assert.ok(!config.includes('8081'));
+  assert.ok(!config.includes('local_backend'));
+  assert.match(config, /sso\.diegoesteves\.ink/);
+  assert.match(config, /api\/decap\/auth/);
+
   const homepage = await readFile(new URL('index.html', output), 'utf8');
   assert.ok(!homepage.includes('/admin/assets/'));
 });

@@ -57,11 +57,12 @@ and pre-rendered routes. `npm run build` validates all content and referenced
 images before exporting the site. See [content management](content-management.md)
 for the model, local editor, media, manual content PRs, and future remote login.
 
-Decap is local-only: the production build neither bundles nor exports the editor
-or its configuration. `/admin/` returns 404 on Pages. Local editing writes files
-to the working tree; review, validation, commits, and PRs remain manual.
-No OAuth host, SSO, credentials, or `CMS_OAUTH_URL` variable is required or wired
-into the current build. Remote login is documented only as a future option.
+Decap exports a static `/admin/` editor for approved online use. The editor uses
+the separately hosted Durin Doors bridge and contains no local proxy URL or
+secret. Local editing remains loopback-only and writes files to the working tree;
+review, validation, commits, and PRs remain manual.
+No credentials are stored in this repository or Pages. Bridge activation and
+editor origins require separate production approval and validation.
 
 CI also runs `npm run test:cms` before the final build in both base-path modes.
 This starts loopback-only local editing services, creates a temporary project and

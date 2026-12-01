@@ -11,11 +11,12 @@ const isLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.
 const status = document.getElementById('cms-status')!;
 
 async function initialize() {
-  if (!import.meta.env.DEV || !isLoopback) throw new Error('The content manager is available only in local development on loopback addresses.');
+  if (import.meta.env.DEV && !isLoopback) throw new Error('The local content manager is available only on loopback addresses.');
   const response = await fetch(`${import.meta.env.BASE_URL}config.yml`);
   if (!response.ok) throw new Error('Unable to load CMS configuration.');
   const config = await response.json() as CmsConfig;
-  if (!config.local_backend) throw new Error('The local editing backend is required.');
+  if (import.meta.env.DEV && !config.local_backend) throw new Error('The local editing backend is required.');
+  if (!import.meta.env.DEV && config.local_backend) throw new Error('The local editing backend must not be exported.');
   const siteBase = import.meta.env.BASE_URL.replace(/\/admin\/$/, '');
   CMS.registerPreviewStyle([previewStyles, blockStyles, imageStyles].join('\n').replaceAll('/fonts/', `${siteBase}/fonts/`), { raw: true });
   const Preview = ({ entry, getAsset }: PreviewTemplateComponentProps) => {

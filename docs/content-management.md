@@ -1,9 +1,10 @@
 # Content management
 
-Decap is a **local-only editor** for this static portfolio. No production admin,
-OAuth service, SSO platform, database, or extra hosting is required.
-`npm run build` exports only the public site; `/admin/` returns 404 on Pages.
-Remote GitHub login is a possible future enhancement, not a release prerequisite.
+Decap is available in two modes. Local development uses the loopback filesystem
+proxy. Production exports a static `/admin/` editor that uses the separately
+hosted Durin Doors Decap bridge for owner SSO and GitHub repository authorization.
+The bridge is not a GitHub credential and the static portfolio itself remains
+serverless.
 
 ## Files and fields
 
@@ -142,33 +143,32 @@ not resolved vulnerabilities. Keep editing trusted repository content, keep the
 proxy private, and review upstream fixes. Legacy transitive React peer/prop-type
 warnings are present; local editor behavior is covered by browser tests.
 
-## Future option: remote GitHub login / SSO
+## Online editing and publishing
 
-Revisit this only if editing from other devices becomes necessary. It is not
-implemented or required for the current workflow. Keep the public site static.
-The simplest candidate is a separately hosted Decap-compatible OAuth gateway
-using an eligible free tier and provider-issued HTTPS hostname. Free plans have
-terms/limits; review them before choosing a host. No provider is selected.
+The production admin build has no `local_backend` and uses:
 
-Auth.js supports GitHub login but is not a drop-in Decap provider: its application
-session would need a custom bridge for Decap's GitHub-token popup protocol.
-Prefer a compatible gateway over that extra maintenance for one editor.
+```yaml
+backend:
+  name: github
+  repo: diegofelipece/diego-esteves
+  branch: master
+  base_url: https://sso.diegoesteves.ink
+  auth_endpoint: api/decap/auth
+```
 
-A future implementation needs a separate reviewed PR covering:
+The Durin Doors service must list the exact portfolio editor origin in
+`DECAP_EDITOR_ORIGINS` and have separately approved GitHub OAuth credentials.
+The owner session gates access to the bridge; Google sign-in alone does not grant
+GitHub repository access.
 
-- Provider selection and code review of state validation, safe cookies, explicit
-  admin-origin allowlists, popup messaging, and intended editor/repository access.
-- A GitHub OAuth app with secrets stored exclusively on the auth host, never in
-  browser configuration, this repository, or Pages output.
-- An explicitly designed public editor build and public OAuth-origin setting;
-  no `CMS_OAUTH_URL` integration exists in the current build.
-- Valid production HTTPS, dependency advisory assessment, login/logout/error
-  tests, and an approved draft/image/content-PR-to-Pages validation cycle.
-- GitHub branch protection and publishing/media behavior: standalone remote
-  Media operations can commit directly to the backend branch. Collection
-  `publish: false` is not a substitute for repository-level authorization.
+Before enabling this flow in production:
 
-Do not provision services, introduce credentials, enable remote publishing, or
-relax merge/release approval gates merely because this future option is documented.
-See [Decap OAuth providers](https://decapcms.org/docs/external-oauth-clients/) and
-[Auth.js GitHub provider](https://authjs.dev/getting-started/providers/github).
+- Verify the bridge origin and GitHub callback in the SSO service.
+- Approve the portfolio repository and OAuth permission scope.
+- Test popup state, cancellation, token delivery, expiry, logout, drafts,
+  standalone media operations, branch rules, required checks, and owner merge.
+- Confirm `/admin/` is exposed only after those checks and the portfolio PR is
+  explicitly approved. Merging still does not bypass repository-level publishing
+  policy or separate release approval.
+
+No secrets or credentials belong in this repository or the Pages artifact.
