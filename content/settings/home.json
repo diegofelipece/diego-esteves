@@ -11,7 +11,7 @@
   "about": {
     "heading": "TL;DR",
     "text": "Diego Esteves. {{age}} years old{{birthday}}. Born in Brazil, living in Italy. Developer and designer since 2010.",
-    "image": "/images/diego.jpg",
+    "image": "/images/uploads/diego.jpeg",
     "imageAlt": "Diego Esteves",
     "buttonLabel": "more details >"
   }
