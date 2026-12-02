@@ -171,4 +171,10 @@ Before enabling this flow in production:
   explicitly approved. Merging still does not bypass repository-level publishing
   policy or separate release approval.
 
+The Pages workflow validates every push to a `cms/**` branch in addition to PR
+and `master` events. This ensures Decap commits still receive the normal lint,
+content, build, and browser checks if GitHub does not emit a PR workflow event for
+the OAuth-created pull request. A `cms/**` branch run validates but never deploys;
+deployment remains limited to pushes on `master`.
+
 No secrets or credentials belong in this repository or the Pages artifact.
