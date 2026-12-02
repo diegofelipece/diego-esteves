@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - 'cms/**'
   pull_request:
     branches:
       - master
