@@ -53,12 +53,18 @@ test('new JSON entries join the catalog without imports; filenames and missing m
   assert.throws(() => readContent(fixtureRoot), /Missing content image/);
 });
 
-test('CMS requires local editing and leaves deployment to reviewed PRs', () => {
-  const config = cmsConfig({ basePath: '/renamed-repository' });
-  assert.equal(config.local_backend.url, 'http://localhost:8081/api/v1');
-  assert.ok(!('base_url' in config.backend));
-  assert.ok(config.collections.every((collection) => collection.publish === false));
-  assert.equal(config.public_folder, '/images/uploads');
+test('CMS keeps local editing and exposes the separate remote bridge contract', () => {
+  const local = cmsConfig({ basePath: '/renamed-repository' });
+  const localBackend = 'local_backend' in local ? local.local_backend : undefined;
+  assert.equal(localBackend?.url, 'http://localhost:8081/api/v1');
+  assert.ok(!('base_url' in local.backend));
+
+  const remote = cmsConfig({ basePath: '/renamed-repository', remote: true });
+  assert.ok(!('local_backend' in remote));
+  assert.equal(remote.backend.base_url, 'https://sso.diegoesteves.ink');
+  assert.equal(remote.backend.auth_endpoint, 'api/decap/auth');
+  assert.ok(remote.collections.every((collection) => collection.publish === false));
+  assert.equal(remote.public_folder, '/images/uploads');
 });
 
 test('public profile validation rejects impossible dates and unplanned personal fields', () => {

@@ -15,6 +15,11 @@ const { profile } = readContent();
 rmSync(outputDirectory, { recursive: true, force: true });
 cpSync(clientDirectory, outputDirectory, { recursive: true });
 
+const adminDirectory = new URL('../build/admin/', import.meta.url);
+if (existsSync(adminDirectory)) {
+  cpSync(adminDirectory, new URL('admin/', outputDirectory), { recursive: true });
+}
+
 // React Router nests pre-rendered HTML under the basename; Pages mounts out/ there.
 if (basePath) {
   const prefixedDirectory = new URL(`.${basePath}/`, outputDirectory);
