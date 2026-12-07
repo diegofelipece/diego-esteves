@@ -1,0 +1,10 @@
+{
+  "order": 10,
+  "published": true,
+  "links": [],
+  "slug": "faro-maps",
+  "title": "Faro Maps",
+  "category": "web development",
+  "coverImage": "/images/uploads/captura-de-tela-2026-12-04-a-s-15.23.29.png",
+  "description": "Self hosted map service"
+}
