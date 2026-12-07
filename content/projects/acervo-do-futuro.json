@@ -1,0 +1,10 @@
+{
+  "order": 10,
+  "published": true,
+  "links": [],
+  "slug": "acervo-do-futuro",
+  "title": "Acervo do Futuro",
+  "category": "Web Development and Design",
+  "description": "How I implemented a custom system for managing inventory and finance data",
+  "coverImage": "/images/uploads/diego.jpeg"
+}
