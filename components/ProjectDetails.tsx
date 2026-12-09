@@ -50,7 +50,7 @@ const ProjectDetails = ({ excerpt, expandProject, alwaysExpanded }: Props) => {
   }, [alwaysExpanded, excerpt.slug, location.pathname, navigate]);
 
   return (
-    <div className={styles.project_details} ref={elmRef} data-project-slug={excerpt.slug}>
+    <div className={styles.project_details} ref={elmRef} data-project-slug={excerpt.slug} data-expanded={expanded}>
       <div
         className={styles.project_head}
         style={{backgroundImage: `url(${sitePath(excerpt.coverImage)})`}}>

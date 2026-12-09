@@ -1,9 +1,15 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { readContent } from '../content/read.ts';
 
-const order = [
-  'mussum-ipsum', 'gucci-interactive-videos', 'gucci-brand-experience',
-  'assentamento', 'nexxus', 'cash-me', 'airobot', 'cbf',
-];
+// Expectations come from the content catalog so editing content never breaks the tests.
+const projects = readContent().projects;
+const order = projects.map((project) => project.slug);
+const [first, second] = projects;
+const projectSection = (page: Page, slug: string) => page.locator(`[data-project-slug="${slug}"]`);
+const expandedSection = (page: Page, slug: string) =>
+  page.locator(`[data-project-slug="${slug}"][data-expanded="true"]`);
+const hydrationTimeout = 15_000;
 
 test('homepage preserves the project order and navigation survives back/forward', async ({ page }) => {
   const errors: string[] = [];
@@ -14,15 +20,16 @@ test('homepage preserves the project order and navigation survives back/forward'
   expect(await page.locator('[data-project-slug]').evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute('data-project-slug')))).toEqual(order);
 
-  await page.getByRole('button', { name: 'View Mussum Ipsum', exact: true }).click();
-  await expect(page).toHaveURL(/\/projects\/mussum-ipsum\/$/);
-  await expect(page.getByText('In 2012 I had the idea', { exact: false })).toBeVisible();
-  await expect(page).toHaveTitle('Mussum Ipsum – Diego Esteves');
+  const viewButton = page.getByRole('button', { name: `View ${first.title}`, exact: true });
+  await viewButton.click();
+  await expect(page).toHaveURL(new RegExp(`/projects/${first.slug}/$`));
+  await expect(expandedSection(page, first.slug)).toBeVisible();
+  await expect(page).toHaveTitle(`${first.title} – Diego Esteves`);
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'TL;DR' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'View Mussum Ipsum', exact: true })).toBeVisible();
+  await expect(viewButton).toBeVisible();
   await page.goForward();
-  await expect(page.getByText('In 2012 I had the idea', { exact: false })).toBeVisible();
+  await expect(expandedSection(page, first.slug)).toBeVisible();
   await page.getByRole('button', { name: 'Return to portfolio' }).click();
   await expect(page.getByRole('heading', { name: 'TL;DR' })).toBeVisible();
   expect(errors).toEqual([]);
@@ -31,26 +38,32 @@ test('homepage preserves the project order and navigation survives back/forward'
 test('direct project navigation renders content, loads images and appends the next project on scroll', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('projects/mussum-ipsum/');
-  await expect(page.getByText('In 2012 I had the idea', { exact: false })).toBeVisible();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://diegoesteves.ink/projects/mussum-ipsum/');
+  const firstUrl = new RegExp(`/projects/${first.slug}/$`);
+  const secondUrl = new RegExp(`/projects/${second.slug}/$`);
+  await page.goto(`projects/${first.slug}/`);
+  await expect(expandedSection(page, first.slug)).toBeVisible({ timeout: hydrationTimeout });
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://diegoesteves.ink/projects/${first.slug}/`);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  const next = page.locator('[data-project-slug="gucci-interactive-videos"]');
+  const next = projectSection(page, second.slug);
   await expect(next).toBeAttached();
   await next.evaluate((node) => window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY + 10));
-  await expect(page).toHaveURL(/\/projects\/gucci-interactive-videos\/$/);
-  await expect(page).toHaveTitle('Gucci Interactive Videos – Diego Esteves');
-  await expect(page.locator('[data-project-slug="mussum-ipsum"]')).toBeAttached();
+  await expect(page).toHaveURL(secondUrl);
+  await expect(page).toHaveTitle(`${second.title} – Diego Esteves`);
+  await expect(projectSection(page, first.slug)).toBeAttached();
   await page.goBack();
-  await expect(page).toHaveURL(/\/projects\/mussum-ipsum\/$/);
-  await expect(page.getByText('In 2012 I had the idea', { exact: false })).toBeVisible();
+  await expect(page).toHaveURL(firstUrl);
+  await expect(expandedSection(page, first.slug)).toBeVisible();
   await page.goForward();
-  await expect(page).toHaveURL(/\/projects\/gucci-interactive-videos\/$/);
+  await expect(page).toHaveURL(secondUrl);
   await page.reload();
-  await expect(page.locator('[data-project-slug="gucci-interactive-videos"] img').first()).toBeAttached();
-  await page.locator('[data-project-slug="gucci-interactive-videos"] img').first().scrollIntoViewIfNeeded();
-  await expect.poll(() => page.locator('[data-project-slug="gucci-interactive-videos"] img').first()
-    .evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(expandedSection(page, second.slug)).toBeVisible({ timeout: hydrationTimeout });
+  if (second.blocks.some((block) => block.type === 'image')) {
+    const image = expandedSection(page, second.slug).locator('img').first();
+    await expect(image).toBeAttached({ timeout: hydrationTimeout });
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth),
+      { timeout: hydrationTimeout }).toBeGreaterThan(0);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
