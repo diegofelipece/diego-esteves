@@ -1,10 +1,16 @@
 {
-  "order": 10,
-  "published": true,
-  "links": [],
-  "slug": "portfolio-revamp",
-  "title": "Potfolio Revamp",
-  "category": "Web Development and Design",
   "coverImage": "/images/uploads/diego.jpeg",
-  "description": "How I transformed my portfolio"
+  "blocks": [
+    {
+      "type": "text",
+      "body": "I rebuilt my personal portfolio to make publishing and maintaining project case studies straightforward while preparing for a new job search. Instead of keeping everything tied to a runtime server, the site uses React 19, Vite, and React Router (Framework Mode) with static pre-rendering (`ssr: false`) hosted on GitHub Pages.\n\n## Content Driven by JSON and Validation\n\nAll project entries, pages, and site settings live in structured JSON files under `content/` and are validated with Zod before every build[cite: 9, 11]. Adding or updating a project works through content files and images without touching application routes, and local editing via Decap CMS plus automated checks helps keep the site reliable as I add new work.\n\n## Moving to a Cleaner Static Setup\n\nPart of the revamp also focused on migrating away from a single-VM setup toward static pre-rendering on GitHub Pages and configuring the custom domain (`diegoesteves.ink`) with predictable builds and tests[cite: 12]. Having a clean, fast static foundation makes it much easier to ship new case studies as I start looking for my next role[cite: 9, 12]."
+    }
+  ],
+  "slug": "portfolio-revamp",
+  "published": false,
+  "order": 10,
+  "title": "Potfolio Revamp",
+  "links": [],
+  "description": "Rebuilding my personal portfolio with React 19, Vite, static pre-rendering on GitHub Pages, and Zod-validated JSON content.",
+  "category": "Web Development and Design"
 }
