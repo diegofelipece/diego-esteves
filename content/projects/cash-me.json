@@ -1,11 +1,5 @@
 {
-  "slug": "cash-me",
-  "title": "Cash.me",
-  "category": "web development",
   "coverImage": "/images/projects/cashme/cover.jpg",
-  "order": 6,
-  "published": true,
-  "description": "Diego Esteves portfolio",
   "blocks": [
     {
       "type": "text",
@@ -26,9 +20,11 @@
       "height": 599
     }
   ],
-  "links": [
-    {
-      "url": "http://cliente.diegoesteves.ink/cash-me/"
-    }
-  ]
+  "slug": "cash-me",
+  "published": true,
+  "order": 6,
+  "title": "Cash.me",
+  "links": [],
+  "description": "Diego Esteves portfolio",
+  "category": "web development"
 }
