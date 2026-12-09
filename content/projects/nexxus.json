@@ -1,15 +1,9 @@
 {
-  "slug": "nexxus",
-  "title": "Nexxus UK",
-  "category": "design",
   "coverImage": "/images/projects/nexxus/cover.jpg",
-  "order": 5,
-  "published": true,
-  "description": "Diego Esteves portfolio",
   "blocks": [
     {
       "type": "text",
-      "body": "Design for a Nexxus UK iOS App created for a local marketing action on drugstores. The concept was to create a tool to help the clients on finding the perfect product for their hairs.\n\nProject made as freelacer for [CUBO.CC](http://www.cubo.cc/) working with [Raisa Almeida](https://www.linkedin.com/in/raisatrinny/) for [Nexxus UK](https://www.nexxus.com/uk/home.html).\n\n( ~ circa 2018/07 )"
+      "body": "Design for a Nexxus UK iOS App created for a local marketing action on drugstores. The concept was to create a tool to help the clients on finding the perfect product for their hairs.\n\nProject made as freelacer for CUBO.CC working with [Raisa Almeida](https://www.linkedin.com/in/raisatrinny/) for [Nexxus UK](https://www.nexxus.com/uk/home.html).\n\n( ~ circa 2018/07 )"
     },
     {
       "type": "image",
@@ -47,5 +41,11 @@
       "height": 1537
     }
   ],
-  "links": []
+  "slug": "nexxus",
+  "published": true,
+  "order": 5,
+  "title": "Nexxus UK",
+  "links": [],
+  "description": "Diego Esteves portfolio",
+  "category": "design"
 }
