@@ -3,7 +3,18 @@
   "blocks": [
     {
       "type": "text",
-      "body": "At Shopfully, we needed to scale how maps were used across our products as the company expanded into more markets and overall usage grew. Even when a map setup seems reasonably inexpensive on paper, scaling across many markets quickly shifts the cost and operational picture, so I set out to design an internal map service built around what we actually needed.\n\n## The Idea, PMTiles, and Naming It Faro\n\nWhile researching approaches that would stay fast, predictable, and economical at scale, I came across **PMTiles**, a format that lets map data live in static, tile-addressable files instead of relying on heavy per-request rendering infrastructure.\n\nI proposed the architecture and worked alongside the infrastructure team to build it: they took care of the CI/CD setup, and I handled the rest, including conception, theme styling, and creating a visual mark for the project. I named it **Faro** (Italian for lighthouse) because I wanted the project to have a clear identity and act as a reliable beacon for maps across our products.\n\n## Scaling Without Overcomplication\n\nPackaging map data ahead of time from open sources and serving static tiles with a unified theme kept runtime behavior simple and costs predictable as our market footprint grew. Keeping the service focused on map rendering and visual consistency also made rollouts cleaner across teams without exposing internal complexity."
+      "body": "At Shopfully, we needed to scale how maps were used across our products as the company expanded into more markets and overall usage grew. Even when a map setup seems reasonably inexpensive on paper, scaling across many markets quickly shifts the cost and operational picture, so I set out to design an internal map service built around what we actually needed.\n\n## The Idea\n\nWhile researching approaches that would stay fast, predictable, and economical at scale, I came across **[PMTiles](https://github.com/protomaps/pmtiles)**, this amazing format that lets map data live in static, tile-addressable files instead of relying on heavy per-request rendering infrastructure.\n\nI proposed the architecture and worked alongside the infrastructure team to build it: they took care of the CI/CD setup, and I handled the rest, including conception and theme styling. \n\nFor me a name always matter, so I decided to wrap up with a cool name and a visual mark for the project. I named it **Faro** (Italian for lighthouse) because with the company growing I wanted the project to say something about in which part of the company it has been created, and act as a reliable beacon for maps across our products. I used the Brand collours to represent it."
+    },
+    {
+      "type": "image",
+      "alt": "Faro Maps",
+      "src": "/images/uploads/faro.svg",
+      "width": 400,
+      "height": 220
+    },
+    {
+      "type": "text",
+      "body": "## Scaling Without Overcomplication\n\nPackaging map data ahead of time from open sources and serving static tiles with a unified theme kept runtime behavior simple and costs predictable as our market footprint grew. Keeping the service focused on map rendering and visual consistency also made rollouts cleaner across teams without exposing internal complexity."
     }
   ],
   "slug": "faro-maps",
