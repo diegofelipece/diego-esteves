@@ -1,11 +1,5 @@
 {
-  "slug": "airobot",
-  "title": "Airobot",
-  "category": "web development",
   "coverImage": "/images/projects/airobot/cover.jpg",
-  "order": 7,
-  "published": true,
-  "description": "Diego Esteves portfolio",
   "blocks": [
     {
       "type": "text",
@@ -26,9 +20,11 @@
       "height": 706
     }
   ],
-  "links": [
-    {
-      "url": "http://cliente.diegoesteves.ink/airobot/"
-    }
-  ]
+  "slug": "airobot",
+  "published": true,
+  "order": 7,
+  "title": "Airobot",
+  "links": [],
+  "description": "Diego Esteves portfolio",
+  "category": "web development"
 }
