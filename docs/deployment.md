@@ -11,6 +11,11 @@ requests to `master`, without publishing either. Only pushes to `master` deploy,
 and only the artifact matching the custom-domain setting is uploaded. Both
 validation builds must pass before the deploy job runs.
 
+Pull requests labeled `decap-cms/draft` (created when a draft is saved in Decap)
+skip the build job. The workflow also reacts to `labeled`/`unlabeled` events, so
+tests run once Decap moves the PR to another status label. Pushes to `cms/**`
+branches do not trigger the workflow; the pull request run covers them.
+
 Age updates in the browser after hydration; no annual rebuild is scheduled.
 Static HTML uses a serialized build-date snapshot with no birthday message;
 without JavaScript its age can become stale until the next deployment.

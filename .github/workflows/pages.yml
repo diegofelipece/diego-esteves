@@ -4,10 +4,10 @@ on:
   push:
     branches:
       - master
-      - 'cms/**'
   pull_request:
     branches:
       - master
+    types: [opened, reopened, synchronize, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || !contains(github.event.pull_request.labels.*.name, 'decap-cms/draft')
     runs-on: ubuntu-latest
     strategy:
       matrix:
