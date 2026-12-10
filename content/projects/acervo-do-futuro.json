@@ -1,0 +1,21 @@
+{
+  "coverImage": "/images/uploads/diego.jpeg",
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Since around November 2023, I have been working as a freelancer on **Acervo do Futuro** (ADF), a props rental company that rents furniture and objects for audiovisual productions such as films, photo shoots, and TV shows (~circa 2023/11 to present).\n\n## Tracking Physical Props Without an In-House Warehouse\n\nUnlike standard e-commerce where items are interchangeable SKUs with an aggregate stock count, every piece in Acervo do Futuro is a unique physical unit whose condition, history, and status matter individually. Because ADF does not run its own storage or logistics and instead keeps physical props with a third-party partner (Utimura), the application was created to catalog those assets and track how they perform as rental props.\n\nTo keep inventory aligned with what is physically held, scrapers inspect Utimura's site to reconcile items and import monthly balances, raising follow-up tasks for manual review when new items appear or listed items go missing.\n\n## Expanding Into Operations and a Public Catalog\n\nBuilt for low operational overhead as a single-maintainer system, the platform has also been expanding beyond internal tracking into a full order and client management workflow (supporting fiscal documents and direct rentals to end clients) alongside a public catalog section (`app/inventario`) to establish a public brand presence."
+    }
+  ],
+  "slug": "acervo-do-futuro",
+  "published": false,
+  "order": 10,
+  "title": "Acervo do Futuro",
+  "links": [
+    {
+      "icon": "link",
+      "url": "https://acervodofuturo.com.br"
+    }
+  ],
+  "description": "Web platform for Acervo do Futuro, a props rental business cataloging physical inventory, reconciling balances, and expanding into orders and a public catalog.",
+  "category": "Web Development and Design"
+}
