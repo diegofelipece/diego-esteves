@@ -168,25 +168,24 @@ App private key as a server secret. The App needs Contents and Pull requests
 write access (plus Metadata read) and must be installed only on this repository.
 Commits and PRs created from the editor are authored by the App's bot identity.
 
+Decap's GitHub backend normally rejects the session with "Your GitHub user account
+does not have access to this repo", because installation tokens carry no user identity
+and the repository response omits `permissions.push`. `admin/main.tsx` therefore
+enables Decap's `bypassWriteAccessCheckForAppTokens` for the remote backend only;
+the token's repository scope remains the access control. The login button still
+reads "Login with GitHub" because that label is fixed by Decap's GitHub backend.
+
 Installation tokens last one hour and cannot be extended, but the bridge can mint
 a new one at any time. Decap has no refresh hook, so after expiry it shows the
 login screen again; with a valid OIDC session the popup re-authenticates without
 a password prompt. Keep the OIDC session longer than the token lifetime.
 
-Before enabling this flow in production:
+Status: the flow is live and verified end to end (login, draft, PR, merge). Before
+changing it:
 
 - Verify the bridge origin and OIDC redirect URIs in the SSO service.
 - Approve the GitHub App, its repository installation, and permission scope.
 - Test popup state, cancellation, token delivery, expiry, logout, drafts,
   standalone media operations, branch rules, required checks, and owner merge.
-- Confirm `/admin/` is exposed only after those checks and the portfolio PR is
-  explicitly approved. Merging still does not bypass repository-level publishing
-  policy or separate release approval.
-
-The Pages workflow validates every push to a `cms/**` branch in addition to PR
-and `master` events. This ensures Decap commits still receive the normal lint,
-content, build, and browser checks if GitHub does not emit a PR workflow event for
-the App-created pull request. A `cms/**` branch run validates but never deploys;
-deployment remains limited to pushes on `master`.
-
-No secrets or credentials belong in this repository or the Pages artifact.
+- Merging still does not bypass repository-level publishing policy or separate
+  release approval.

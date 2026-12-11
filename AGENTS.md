@@ -22,7 +22,7 @@
 - The validated JSON catalog controls public listings and pre-rendered routes. Sort published projects by numeric order, then slug; a new project must not require application-code changes.
 - Keep the public profile and single birth-date source in `content/profile/diego-esteves.json`. Runtime age/birthday follows the visitor's local date after hydration; preserve the serialized build snapshot for the initial render.
 - When changing CMS behavior, also run `npm run test:cms`. It temporarily creates and removes a named fixture and performs production builds; rebuild afterward before inspecting or deploying `out/`.
-- Keep Decap local-only, with a loopback filesystem proxy. Never export the editor or local-backend configuration to production; `/admin/` must return 404 on Pages.
-- Local CMS saves modify working-tree files only. Review and validate content/media, commit on a normal work branch, and open a PR manually. Never enable the proxy's Git mode or automatic remote publishing.
-- Remote GitHub OAuth/SSO is a future option, not a current requirement. Do not provision auth services or introduce credentials without a separately approved scope.
+- Local Decap uses a loopback filesystem proxy and must never ship `local_backend` to production. The production `/admin/` uses the remote GitHub backend through the Durin Doors bridge (see `docs/content-management.md`).
+- Local CMS saves modify working-tree files only. Review and validate content/media, commit on a normal work branch, and open a PR manually. Never enable the proxy's Git mode or automatic remote publishing. Online edits go through reviewed PRs.
+- Online editing authenticates with Durin Doors and a GitHub App installation token. Do not add GitHub OAuth apps, provision other auth services, or introduce credentials without a separately approved scope.
 - Never add hosting credentials or change DNS records as part of a code change. Verify the production deployment before the domain cutover.
