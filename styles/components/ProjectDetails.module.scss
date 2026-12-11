@@ -1,5 +1,5 @@
-@import '../_variables.scss';
-@import '../mixins/breakpoints.scss';
+@use "../variables" as *;
+@use "../mixins/breakpoints" as *;
 
 .project_details {
   background-color: $white-color;

@@ -1,4 +1,4 @@
-@import '../_variables.scss';
+@use "../variables" as *;
 
 .projects_controller {
   &__logo {

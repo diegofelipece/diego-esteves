@@ -1,4 +1,4 @@
-@import '../_variables.scss';
+@use "../variables" as *;
 
 .big_banner {
   background-color: $primary-color;
