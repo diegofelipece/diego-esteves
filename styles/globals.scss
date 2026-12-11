@@ -1,7 +1,6 @@
-@import "./_variables";
-@import "./mixins/_breakpoints";
-@import "./mixins/font-face";
-@import 'normalize.css/normalize.css';
+@use "./variables" as *;
+@use "./mixins/font-face" as *;
+@use "normalize.css/normalize.css";
 
 // tipography
 @import "https://fonts.googleapis.com/css?family=Roboto+Mono";

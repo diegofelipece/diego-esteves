@@ -42,11 +42,17 @@ projects. Changing banner images does not add layout or featured-project control
 
 ## Local editing and publishing
 
-Use Node.js 24 (`nvm use`), install with `npm ci`, then run:
+Use Node.js 26 (`nvm use`), install with `npm ci`, then run:
 
 ```sh
 npm run dev
 ```
+
+The current Decap dependencies still produce npm peer-dependency warnings for
+React 19 and deprecation warnings for transitive packages, including
+`react-waypoint`, `redux-devtools-extension`, `trim`, and `@hapi/joi` and its
+dependencies. These require upstream updates; do not suppress the warnings or
+force incompatible dependency versions.
 
 This runs the public site, CMS editor, and filesystem proxy in parallel with
 labeled logs. Ctrl+C stops all three; if one exits, the others stop too.

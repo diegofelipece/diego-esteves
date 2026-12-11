@@ -1,5 +1,5 @@
-@import "../_variables.scss";
-@import '../mixins/breakpoints.scss';
+@use "../variables" as *;
+@use "../mixins/breakpoints" as *;
 
 .footer {
   background: #f2f2f2;

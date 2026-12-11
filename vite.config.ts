@@ -7,11 +7,4 @@ const basePath = process.env.SITE_BASE_PATH || '';
 export default defineConfig({
   base: `${basePath}/`,
   plugins: [svgr(), reactRouter()],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        silenceDeprecations: ['import'],
-      },
-    },
-  },
 });

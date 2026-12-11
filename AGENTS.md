@@ -1,28 +1,42 @@
 # Repository instructions
 
-- Write all documentation and code comments in English.
-- Keep the existing portfolio introduction in `README.md`; do not move project/deployment documentation into it.
-- Put topic-based human- and AI-readable project documentation in `docs/`. Update or add a focused file there when documenting project behavior or operations.
-- Reserve `AGENTS.md` for repository instructions that guide AI coding agents.
-- Private notes and project to-dos live in [diegofelipece/notes](https://github.com/diegofelipece/notes). Agents should keep relevant to-dos updated as scope, progress, blockers, and completion change, when access is available; otherwise report that the update is pending. Link only to the repository, not individual private files, and never copy private note contents into this public repository.
-- Use semantic commits (for example, `feat: add project preview` or `fix: correct asset paths`).
-- Name work branches `feature/<name>`, `fix/<name>`, or `chore/<name>`.
-- Use GitHub Flow: branch from `master`, open a pull request back to `master`, and do not use a `develop` branch.
-- Never merge a pull request without the user's explicit approval for that specific PR and its current changes. Plan approval, passing checks, and permission to implement or commit are not merge approval.
-- Never enable auto-merge, merge queues, or unattended publishing to bypass that approval. Leave the PR open for review.
-- Never create or push release tags, publish GitHub Releases, or trigger a release without the user's separate explicit approval for that version. Approval to merge is not approval to release.
-- This is a React portfolio built with Vite and React Router Framework Mode. It is pre-rendered with `ssr: false`; never add a public-site runtime server or rely on SPA rewrites.
-- Use Node.js 24 (`.nvmrc` and CI). Run `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`, and `npm run test:e2e` when changing the site.
-- `npm run build` exports static files to `out/`, including the root `404.html` and `.nojekyll` required for GitHub Pages; Pages serves files without Apache rewrite rules.
-- Use `sitePath()` from `utils/sitePath.ts` for public assets and browser-history URLs so both the GitHub Pages preview path and the production domain root work.
-- Pull requests to `master` build and validate without publishing; only pushes to `master` deploy Pages. Deployments do not create tags or releases.
-- Derive the Pages base path from the repository name until the `PAGES_CUSTOM_DOMAIN` Actions variable is set to `diegoesteves.ink`; only then use root-relative production URLs and add `CNAME`.
-- `SITE_BASE_PATH` configures Vite assets, the router basename, pre-rendering, and Sass fonts. Validate both an empty base path and `/<repository-name>`; router navigation paths must not include the basename a second time.
-- Keep editable content in `content/`: projects, the About page, and homepage settings. Preserve existing project slugs and filenames; never put executable JSX or raw HTML in CMS fields.
-- The validated JSON catalog controls public listings and pre-rendered routes. Sort published projects by numeric order, then slug; a new project must not require application-code changes.
-- Keep the public profile and single birth-date source in `content/profile/diego-esteves.json`. Runtime age/birthday follows the visitor's local date after hydration; preserve the serialized build snapshot for the initial render.
-- When changing CMS behavior, also run `npm run test:cms`. It temporarily creates and removes a named fixture and performs production builds; rebuild afterward before inspecting or deploying `out/`.
-- Local Decap uses a loopback filesystem proxy and must never ship `local_backend` to production. The production `/admin/` uses the remote GitHub backend through the Durin Doors bridge (see `docs/content-management.md`).
-- Local CMS saves modify working-tree files only. Review and validate content/media, commit on a normal work branch, and open a PR manually. Never enable the proxy's Git mode or automatic remote publishing. Online edits go through reviewed PRs.
-- Online editing authenticates with Durin Doors and a GitHub App installation token. Do not add GitHub OAuth apps, provision other auth services, or introduce credentials without a separately approved scope.
-- Never add hosting credentials or change DNS records as part of a code change. Verify the production deployment before the domain cutover.
+Start here before changing the repository. Read every `.rules/` file applicable
+to the task:
+
+- [Coding and UI rules](.rules/coding-and-ui.md)
+- [Git workflow rules](.rules/git-workflow.md)
+- [Security and operations rules](.rules/security-and-ops.md)
+- [Testing and documentation rules](.rules/testing-and-docs.md)
+
+Use a specialized role brief when it matches the work:
+
+- [Documentation Maintainer](.agents/documentation-maintainer.md)
+- [Test Maintainer](.agents/test-maintainer.md)
+
+The role briefs select a working method; the rules define project boundaries and
+do not override explicit owner approval. The focused documentation for this
+workflow is [docs/ai-agent-workflow.md](docs/ai-agent-workflow.md).
+
+## Non-negotiable project invariants
+
+- This is a TypeScript React portfolio built with Vite and React Router
+  Framework Mode. It is pre-rendered with `ssr: false`; do not add a public
+  runtime server or rely on SPA rewrites.
+- GitHub Flow targets `master`. Never merge a PR or enable an unattended merge
+  without explicit approval for that PR and its current changes. Release tags,
+  GitHub Releases, and release triggers require separate explicit approval for
+  the version.
+- Editable portfolio content stays in validated `content/` JSON. Preserve
+  project slugs, route generation, the single profile/birth-date source, and
+  the no-JSX/no-raw-HTML CMS boundary.
+- Local Decap writes only to the working tree through a loopback proxy.
+  Production `/admin/` uses the approved Durin Doors bridge and does not
+  bypass manual review, PR, merge, or release policy.
+- Do not add credentials, change hosting or DNS, or broaden external service
+  access without separately approved scope.
+- Write documentation and code comments in English. Keep the portfolio
+  introduction in `README.md` and put focused project documentation in `docs/`.
+
+When a task would violate one of these invariants or requires a product,
+security, architecture, publishing, or operational decision, ask the owner
+before proceeding.
