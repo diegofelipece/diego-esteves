@@ -12,7 +12,10 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href={sitePath('/favicon.ico')} />
+        <link rel="apple-touch-icon" sizes="180x180" href={sitePath("/apple-touch-icon.png")} />
+        <link rel="icon" type="image/png" sizes="32x32" href={sitePath("/favicon-32x32.png")} />
+        <link rel="icon" type="image/png" sizes="16x16" href={sitePath("/favicon-16x16.png")} />
+        <link rel="manifest" href={sitePath("/site.webmanifest")} />
         <link rel="alternate" type="application/json" title="Professional profile" href={sitePath('/diego-esteves.json')} />
         <Links />
       </head>

@@ -1,0 +1,29 @@
+{
+  "name": "Diego Esteves — Designer and Developer",
+  "short_name": "Diego Esteves",
+  "description": "Portfolio of Diego Esteves, designer and developer.",
+  "lang": "en",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": ["portfolio", "personal"],
+  "theme_color": "#896194",
+  "background_color": "#896194",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
