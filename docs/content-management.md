@@ -42,7 +42,7 @@ projects. Changing banner images does not add layout or featured-project control
 
 ## Local editing and publishing
 
-Use Node.js 24 (`nvm use`), install with `npm ci`, then run:
+Use Node.js 26 (`nvm use`), install with `npm ci`, then run:
 
 ```sh
 npm run dev

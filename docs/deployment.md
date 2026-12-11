@@ -24,7 +24,10 @@ See [profile and runtime dates](content-management.md#public-profile-and-runtime
 
 ## Local development and validation
 
-Use Node.js 24 (`nvm use`) and install dependencies with `npm ci`.
+Use Node.js 26 (`nvm use`) and install dependencies with `npm ci`.
+CI uses the same `.nvmrc` version for project commands. GitHub-hosted JavaScript
+actions use their own runner-provided Node.js runtime, currently Node.js 24;
+that runtime is independent of the Node.js version configured for the project.
 `npm start` starts only the Vite-based public development server.
 `npm run dev` starts the public site, CMS editor, and local CMS proxy together
 with labeled logs. Ctrl+C stops all three; if one exits, the others stop too.
