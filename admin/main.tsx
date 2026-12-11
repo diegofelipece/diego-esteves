@@ -49,6 +49,13 @@ async function initialize() {
   CMS.registerPreviewTemplate('home', preview);
   CMS.registerPreviewTemplate('profile', preview);
   status.remove();
+  if (!config.local_backend) {
+    // GitHub App installation tokens carry no user identity, so the repo response omits
+    // `permissions.push`; the token's repository scope is the access control instead.
+    const github = CMS.getBackend('github') as { init: (...args: unknown[]) => { bypassWriteAccessCheckForAppTokens?: boolean } };
+    const init = github.init;
+    github.init = (...args) => Object.assign(init(...args), { bypassWriteAccessCheckForAppTokens: true });
+  }
   CMS.init({ config });
 }
 
