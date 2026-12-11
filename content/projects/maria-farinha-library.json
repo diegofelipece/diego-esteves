@@ -1,0 +1,10 @@
+{
+  "order": 10,
+  "published": true,
+  "links": [],
+  "slug": "maria-farinha-library",
+  "title": "Maria Farinha Library",
+  "category": "Web Development and UX",
+  "coverImage": "/images/uploads/diego.jpeg",
+  "description": "How I implemented a custom system for managing backup tapes."
+}
