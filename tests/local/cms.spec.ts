@@ -7,6 +7,15 @@ const slug = 'cms-validation-fixture';
 const projectFile = `content/projects/${slug}.json`;
 const imageFile = `public/images/uploads/${slug}.png`;
 
+// The local proxy writes files non-atomically, so a read can see partial JSON.
+function readJsonOrUndefined(file: string) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return undefined;
+  }
+}
+
 test('local editor saves a project and image that become a new static route without code changes', async ({ page }) => {
   expect(existsSync(projectFile)).toBe(false);
   expect(existsSync(imageFile)).toBe(false);
@@ -57,7 +66,8 @@ test('local editor saves a project and image that become a new static route with
     await page.getByRole('menuitem', { name: 'Publish now', exact: true }).click();
     await expect.poll(() => existsSync(projectFile)).toBe(true);
     await expect.poll(() => existsSync(imageFile)).toBe(true);
-    const saved = JSON.parse(readFileSync(projectFile, 'utf8'));
+    await expect.poll(() => readJsonOrUndefined(projectFile)?.slug).toBe(slug);
+    const saved = readJsonOrUndefined(projectFile);
     expect(saved.slug).toBe(slug);
     expect(saved.coverImage).toBe(`/images/uploads/${slug}.png`);
     expect(saved.blocks[0].body).toContain('Content created in the local Decap editor.');
@@ -92,7 +102,7 @@ test('the local profile editor saves a reviewed JSON change for static export', 
     await expect(page.frameLocator('iframe').getByText('Temporary profile validation text.', { exact: false })).toBeVisible();
     await page.getByRole('button', { name: 'Publish', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Publish now', exact: true }).click();
-    await expect.poll(() => JSON.parse(readFileSync(file, 'utf8')).basics.summary).toBe('Temporary profile validation text.');
+    await expect.poll(() => readJsonOrUndefined(file)?.basics?.summary).toBe('Temporary profile validation text.');
     execFileSync('npm', ['run', 'build'], { stdio: 'pipe', timeout: 60000 });
     expect(JSON.parse(readFileSync('out/diego-esteves.json', 'utf8')).basics.summary).toBe('Temporary profile validation text.');
   } finally {
