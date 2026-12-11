@@ -30,8 +30,16 @@ const blockField = {
   ],
 };
 
-export function cmsConfig({ basePath = '', remote = false, bridgeUrl = 'https://sso.diegoesteves.ink' } = {}) {
+export function cmsConfig({ 
+  basePath = '',
+  remote = false,
+  bridgeUrl = 'https://sso.diegoesteves.ink' } = {}
+) {
   return {
+    logo: {
+      src: `${remote ? '' : 'http://localhost:5173'}/durin-doors.svg`,
+      show_in_header: true,
+    },
     backend: {
       name: 'github', repo: 'diegofelipece/diego-esteves', branch: 'master',
       ...(remote ? {
